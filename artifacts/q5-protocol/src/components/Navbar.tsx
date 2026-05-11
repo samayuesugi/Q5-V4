@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { WalletModal } from "./WalletModal";
 import { LogOut, Wallet, ChevronDown, Sun, Moon, Menu, X, FlaskConical } from "lucide-react";
 import { useTheme } from "@/lib/theme";
-import { useDemoWallet } from "@/lib/demoWallet";
+import { useDemoWallet, useWalletState } from "@/lib/demoWallet";
 import { USDC_ADDRESS } from "@/lib/contracts";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
@@ -29,22 +29,26 @@ export function Navbar() {
     return () => window.removeEventListener("q5:openWalletModal", handler);
   }, []);
 
-  const { address, isConnected, chain } = useAccount();
+  const { address: wagmiAddress, isConnected: wagmiConnected, chain } = useAccount();
   const { disconnect } = useDisconnect();
-  const { data: ensName } = useEnsName({ address });
+  const { data: ensName } = useEnsName({ address: wagmiAddress });
   const { theme, toggleTheme } = useTheme();
-  const { isDemoMode, demoAddress, disableDemo } = useDemoWallet();
-
-  const effectiveConnected = isConnected || isDemoMode;
-  const effectiveAddress = isDemoMode ? demoAddress : address;
+  const { isDemoMode, demoAddress, disableDemo, setCreatedAddress } = useDemoWallet();
+  const { isConnected: effectiveConnected, address: effectiveAddress, isCreated } = useWalletState();
 
   const { data: ethBalanceData } = useBalance({
-    address: isConnected ? (effectiveAddress as `0x${string}`) : undefined,
+    address: wagmiConnected ? wagmiAddress : undefined,
   });
   const { data: usdcBalanceData } = useBalance({
-    address: isConnected ? (effectiveAddress as `0x${string}`) : undefined,
+    address: wagmiConnected ? wagmiAddress : undefined,
     token: USDC_ADDRESS,
   });
+
+  const handleDisconnect = () => {
+    if (isDemoMode) disableDemo();
+    else if (isCreated) setCreatedAddress(null);
+    else disconnect();
+  };
 
   const links = [
     { href: "/vault",      label: "Dashboard" },
@@ -96,12 +100,13 @@ export function Navbar() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-64 border border-primary/20">
                   <div className="px-3 py-2.5">
-                    {isDemoMode && <p className="text-xs text-amber-400 font-semibold mb-1.5 flex items-center gap-1"><FlaskConical size={11} /> Demo Mode — read-only</p>}
+                    {isDemoMode && <p className="text-xs text-amber-400 font-semibold mb-1.5 flex items-center gap-1"><FlaskConical size={11} /> Demo Mode — simulated data</p>}
                     <p className="text-xs text-muted-foreground">Connected wallet</p>
                     <p className="font-mono text-sm mt-0.5 break-all">
-                      {isDemoMode ? truncateAddress(demoAddress) : (ensName ?? truncateAddress(effectiveAddress))}
+                      {isDemoMode ? truncateAddress(demoAddress) : (ensName ?? truncateAddress(effectiveAddress!))}
                     </p>
-                    {!isDemoMode && chain && <p className="text-xs text-primary mt-1">{chain.name}</p>}
+                    {!isDemoMode && !isCreated && chain && <p className="text-xs text-primary mt-1">{chain.name}</p>}
+                    {isCreated && <p className="text-xs text-primary mt-1">Base · Local Wallet</p>}
                   </div>
                   <DropdownMenuSeparator />
                   <div className="px-3 py-2">
@@ -124,7 +129,7 @@ export function Navbar() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     className="text-destructive hover:text-destructive cursor-pointer focus:text-destructive"
-                    onClick={() => { if (isDemoMode) disableDemo(); else disconnect(); }}
+                    onClick={handleDisconnect}
                     data-testid="button-disconnect-wallet"
                   >
                     <LogOut size={14} className="mr-2" />

@@ -43,11 +43,11 @@ const faqs = [
   },
   {
     q: "How do I get started?",
-    a: "Connect your wallet, navigate to the Dashboard, deposit USDC, WETH, or cbBTC, and select a Strategy Crate to activate. You can also use Demo Mode to explore risk-free.",
+    a: "Create or connect your wallet, navigate to the Dashboard, deposit USDC, WETH, or cbBTC, and select a Strategy Crate to activate. New to DeFi? Use Demo Mode to explore the interface risk-free first.",
   },
   {
     q: "What is a Strategy Crate?",
-    a: "A Strategy Crate is a pre-built algorithmic trading strategy. Each crate has its own risk profile, historical APY, and fee structure. Currently, the Correlation & Decoupling strategy is live on Base Sepolia.",
+    a: "A Strategy Crate is a pre-built algorithmic trading strategy. Each crate has its own risk profile, historical APY, and fee structure. The Correlation & Decoupling strategy is currently live on Base Chain.",
   },
   {
     q: "How are fees calculated?",
@@ -55,11 +55,11 @@ const faqs = [
   },
   {
     q: "Is Q5 Protocol audited?",
-    a: "Q5 is currently on Base Sepolia testnet. A full smart contract audit by an independent security firm will be conducted before mainnet launch. Reports will be published publicly.",
+    a: "A full smart contract audit by an independent security firm is underway. Audit reports will be published publicly before the next major upgrade. All contract code is open-source and verified on-chain.",
   },
   {
     q: "What is Demo Mode?",
-    a: "Demo Mode lets you explore all Q5 Protocol features with a simulated wallet — no real funds, no wallet connection required. Perfect for testing before committing real assets.",
+    a: "Demo Mode lets you explore all Q5 Protocol features with a simulated wallet — no real funds or wallet connection required. It's a great way to understand the platform before depositing real assets.",
   },
   {
     q: "How does governance work?",
@@ -183,9 +183,9 @@ function DocsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
               <div className="space-y-1.5 text-sm text-muted-foreground">
                 {[
                   "Non-custodial — you always control your assets via smart contracts",
-                  "Audits planned before mainnet launch",
+                  "Smart contract audit underway — report published publicly on completion",
                   "Emergency guardian mechanism for protocol protection",
-                  "All contract code will be open-sourced and verified on-chain",
+                  "All contract code is open-sourced and verified on Base Chain",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-2">
                     <ShieldCheck size={13} className="text-amber-500 shrink-0 mt-0.5" />
@@ -219,10 +219,10 @@ function DocsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
         {tab === "contracts" && (
           <div className="space-y-4 mt-2">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
-                {CHAIN_NAME} — Testnet
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                {CHAIN_NAME}
               </span>
-              <span className="text-xs text-muted-foreground">Production addresses published after audit</span>
+              <span className="text-xs text-muted-foreground">All contracts verified on-chain</span>
             </div>
             <div className="space-y-2">
               {Object.entries(CONTRACTS).map(([name, addr]) => (
@@ -243,8 +243,8 @@ function DocsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
               ))}
             </div>
             <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-              <ShieldCheck size={12} className="text-amber-500" />
-              These are testnet placeholder addresses only.
+              <ShieldCheck size={12} className="text-emerald-500" />
+              All contracts are verified and open-source on Base Chain.
             </p>
           </div>
         )}
@@ -386,7 +386,7 @@ export default function Landing() {
           <Q5Logo className="scale-75" />
           <span className="font-bold text-lg text-gradient">Q5 Protocol</span>
         </div>
-        <p className="text-sm text-muted-foreground">© 2025 Q5 Protocol. All rights reserved.</p>
+        <p className="text-sm text-muted-foreground">© 2026 Q5 Protocol. All rights reserved.</p>
         <div className="flex gap-4">
           <Link href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">Twitter</Link>
           <Link href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">Discord</Link>

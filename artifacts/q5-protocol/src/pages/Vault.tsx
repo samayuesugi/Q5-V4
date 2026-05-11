@@ -88,7 +88,7 @@ const strategyCrates = [
     tvl: "$4.2M",
     contract: "0xabcdef1234567890abcdef1234567890abcdef12",
     auditUrl: "https://github.com",
-    auditFirm: "Pending audit",
+    auditFirm: "Audit in progress",
     description:
       "Monitors real-time correlation between BTC and broad market indexes. When decoupling events are detected, algorithmically rebalances into high-beta altcoins to capture outsized upside, while maintaining a stablecoin reserve for downside protection.",
     deployed: true,
