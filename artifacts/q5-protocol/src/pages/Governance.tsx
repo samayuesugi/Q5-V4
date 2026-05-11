@@ -333,11 +333,7 @@ export default function Governance() {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="max-w-6xl mx-auto pt-10 pb-20 px-4 md:px-6"
-    >
+    <div className="max-w-6xl mx-auto pt-10 pb-20 px-4 md:px-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
         <div>
@@ -510,6 +506,6 @@ export default function Governance() {
         onClose={() => setCreateOpen(false)}
         onSubmit={(p) => setProposals((prev) => [p, ...prev])}
       />
-    </motion.div>
+    </div>
   );
 }

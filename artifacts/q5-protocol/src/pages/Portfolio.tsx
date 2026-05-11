@@ -200,11 +200,7 @@ export default function Portfolio() {
   if (!isConnected) return <NotConnected />;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="max-w-6xl mx-auto pt-10 pb-20 px-6"
-    >
+    <div className="max-w-6xl mx-auto pt-10 pb-20 px-6">
       <div className="mb-10">
         <h1 className="text-4xl font-bold text-gradient mb-2">Portfolio</h1>
         <p className="text-muted-foreground">Your on-chain positions, performance, and tier status.</p>
@@ -442,6 +438,6 @@ export default function Portfolio() {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

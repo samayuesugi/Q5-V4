@@ -491,11 +491,7 @@ export default function BridgePage() {
   const hasAmount = amount && parseFloat(amount) > 0;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="max-w-5xl mx-auto pt-10 pb-20 px-6"
-    >
+    <div className="max-w-5xl mx-auto pt-10 pb-20 px-6">
       {/* Header */}
       <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
@@ -753,6 +749,6 @@ export default function BridgePage() {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
