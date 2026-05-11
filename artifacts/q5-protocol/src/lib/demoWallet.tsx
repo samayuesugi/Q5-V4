@@ -8,6 +8,8 @@ interface DemoWalletCtx {
   demoAddress: string;
   enableDemo: () => void;
   disableDemo: () => void;
+  createdAddress: `0x${string}` | null;
+  setCreatedAddress: (addr: `0x${string}` | null) => void;
 }
 
 const Ctx = createContext<DemoWalletCtx>({
@@ -15,10 +17,13 @@ const Ctx = createContext<DemoWalletCtx>({
   demoAddress: DEMO_ADDRESS,
   enableDemo: () => {},
   disableDemo: () => {},
+  createdAddress: null,
+  setCreatedAddress: () => {},
 });
 
 export function DemoWalletProvider({ children }: { children: ReactNode }) {
   const [isDemoMode, setIsDemoMode] = useState(false);
+  const [createdAddress, setCreatedAddress] = useState<`0x${string}` | null>(null);
 
   return (
     <Ctx.Provider
@@ -27,6 +32,8 @@ export function DemoWalletProvider({ children }: { children: ReactNode }) {
         demoAddress: DEMO_ADDRESS,
         enableDemo: () => setIsDemoMode(true),
         disableDemo: () => setIsDemoMode(false),
+        createdAddress,
+        setCreatedAddress,
       }}
     >
       {children}
@@ -38,13 +45,17 @@ export function useDemoWallet() {
   return useContext(Ctx);
 }
 
-/** Drop-in replacement for wagmi useAccount — covers real wallets + demo mode */
+/** Drop-in replacement for wagmi useAccount — covers real wallets, created wallets, and demo mode */
 export function useWalletState() {
-  const { isDemoMode, demoAddress } = useDemoWallet();
+  const { isDemoMode, demoAddress, createdAddress } = useDemoWallet();
   const { isConnected: wagmiConnected, address: wagmiAddress } = useAccount();
+  const isLocalWallet = isDemoMode || !!createdAddress;
   return {
-    isConnected: isDemoMode || wagmiConnected,
-    address: isDemoMode ? (demoAddress as `0x${string}`) : wagmiAddress,
+    isConnected: isLocalWallet || wagmiConnected,
+    address: isDemoMode
+      ? (demoAddress as `0x${string}`)
+      : createdAddress ?? wagmiAddress,
     isDemo: isDemoMode,
+    isCreated: !!createdAddress,
   };
 }
