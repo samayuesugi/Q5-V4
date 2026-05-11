@@ -108,7 +108,7 @@ const guardians = [
 
 function VoteBar({ forVotes, againstVotes }: { forVotes: number; againstVotes: number }) {
   const total = forVotes + againstVotes;
-  const forPct = Math.round((forVotes / total) * 100);
+  const forPct = total === 0 ? 50 : Math.round((forVotes / total) * 100);
   const againstPct = 100 - forPct;
   return (
     <div className="space-y-2">
