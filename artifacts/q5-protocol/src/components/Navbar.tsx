@@ -87,7 +87,7 @@ export function Navbar() {
             {effectiveConnected && effectiveAddress ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button className="flex items-center gap-2 bg-primary/10 text-primary border border-primary/40 hover:bg-primary/20 glow-primary px-4" data-testid="button-wallet-connected">
+                  <Button className="flex items-center gap-2 bg-primary/10 text-primary border border-primary/40 hover:bg-primary/20 glow-primary px-3 md:px-4" data-testid="button-wallet-connected">
                     {isDemoMode ? <FlaskConical size={14} className="text-amber-400" /> : <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />}
                     <Wallet size={14} />
                     <span className="font-mono text-sm hidden sm:inline">
@@ -138,7 +138,7 @@ export function Navbar() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button onClick={() => setModalOpen(true)} className="bg-primary text-white hover:bg-primary/90 glow-primary" data-testid="button-connect-wallet">
+              <Button onClick={() => setModalOpen(true)} className="bg-primary text-white hover:bg-primary/90 glow-primary hidden sm:flex" data-testid="button-connect-wallet">
                 Connect Wallet
               </Button>
             )}
@@ -170,6 +170,25 @@ export function Navbar() {
                     </Link>
                   </motion.div>
                 ))}
+
+                <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: visibleLinks.length * 0.05 + 0.05, duration: 0.18 }} className="pt-2 border-t border-primary/10 mt-2">
+                  {!effectiveConnected ? (
+                    <Button
+                      onClick={() => { setMobileOpen(false); setModalOpen(true); }}
+                      className="w-full bg-primary text-white hover:bg-primary/90 glow-primary h-11 rounded-xl"
+                    >
+                      <Wallet size={15} className="mr-2" /> Connect Wallet
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={() => { setMobileOpen(false); handleDisconnect(); }}
+                      variant="outline"
+                      className="w-full border-destructive/40 text-destructive hover:bg-destructive/10 h-11 rounded-xl"
+                    >
+                      <LogOut size={15} className="mr-2" /> {isDemoMode ? "Exit Demo" : "Disconnect"}
+                    </Button>
+                  )}
+                </motion.div>
               </div>
             </motion.div>
           )}
