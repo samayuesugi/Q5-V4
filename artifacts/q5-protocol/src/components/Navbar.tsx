@@ -58,7 +58,7 @@ export function Navbar() {
     { href: "/governance", label: "Governance" },
   ];
 
-  const visibleLinks = effectiveConnected ? links : [];
+  const visibleLinks = links;
 
   return (
     <>

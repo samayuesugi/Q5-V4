@@ -265,13 +265,6 @@ const sectionVariants = {
 function NotConnected() {
   const { enableDemo } = useDemoWallet();
 
-  useEffect(() => {
-    const t = setTimeout(() => {
-      window.dispatchEvent(new CustomEvent("q5:openWalletModal"));
-    }, 400);
-    return () => clearTimeout(t);
-  }, []);
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -281,13 +274,19 @@ function NotConnected() {
       <div className="w-24 h-24 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center mb-8 glow-primary">
         <Wallet className="w-12 h-12 text-primary" />
       </div>
-      <h2 className="text-3xl font-bold mb-3 text-foreground">Connect Your Wallet</h2>
+      <h2 className="text-3xl font-bold mb-3 text-foreground">Get Started</h2>
       <p className="text-muted-foreground text-lg max-w-md mb-8">
-        Connect your wallet to access your Q5 dashboard — portfolio value, asset breakdown, and strategy controls.
+        Create or connect your wallet to access your Q5 dashboard — portfolio value, asset breakdown, and strategy controls.
       </p>
-      <div className="flex flex-col sm:flex-row gap-4 items-center">
-        <p className="text-sm text-muted-foreground/60">Use the Connect Wallet button in the top right</p>
-        <span className="text-muted-foreground/40 hidden sm:inline">or</span>
+      <div className="flex flex-col sm:flex-row gap-3 items-center">
+        <Button
+          onClick={() => window.dispatchEvent(new CustomEvent("q5:openWalletModal"))}
+          className="bg-primary text-white hover:bg-primary/90 glow-primary px-7 h-11 rounded-xl"
+          data-testid="button-connect-wallet"
+        >
+          <Wallet size={16} className="mr-2" />
+          Connect Wallet
+        </Button>
         <Button
           onClick={enableDemo}
           variant="outline"
@@ -295,10 +294,10 @@ function NotConnected() {
           data-testid="button-try-demo"
         >
           <FlaskConical size={16} />
-          Try Demo Wallet
+          Try Demo
         </Button>
       </div>
-      <p className="text-xs text-muted-foreground/40 mt-4">Demo mode is read-only — no real funds involved.</p>
+      <p className="text-xs text-muted-foreground/40 mt-5">Demo uses simulated data — no real funds involved.</p>
     </motion.div>
   );
 }
